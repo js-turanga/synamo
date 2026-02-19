@@ -1,0 +1,15 @@
+Section,Metric,Value,Unit
+Sprint Overview,Duration,14.00,days
+Sprint Overview,Team Size,8.00,people
+Sprint Overview,Total Items Completed,4.00,
+Sprint Overview,Total Velocity,20.00,points
+Sprint Overview,Throughput,0.3,items/day
+Cycle Time Metrics,Average Cycle Time,312.5,hours
+Cycle Time Metrics,Min Cycle Time,289.0,hours
+Cycle Time Metrics,Max Cycle Time,328.0,hours
+Cycle Time Metrics,Std Deviation,14.9,hours
+Cycle Time Metrics,Average Wait Time,3.0,hours
+By Item Type,type / count / complexity / cycleTime.avg / waitTime,,
+,task / 4 / 20 /  / 3,,
+Cycle Time Distribution,type / count / complexity / cycleTime.min / cycleTime.avg / cycleTime.max / cycleTime.std,,
+,task / 4 / 20 /  /  /  / ,,

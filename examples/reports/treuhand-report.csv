@@ -1,0 +1,16 @@
+Section,Metric,Value,Unit
+Firm Overview,Duration,90.00,days
+Firm Overview,Team Size,12.00,professionals
+Firm Overview,Partners,2.00,
+Firm Overview,Senior Accountants,4.00,
+Firm Overview,Junior Accountants,6.00,
+Quarterly Performance,Services Completed,10.00,
+Quarterly Performance,Total Revenue,N/A,CHF
+Quarterly Performance,Revenue per Service,N/A,CHF
+Quarterly Performance,Total Utilization,N/A,hours
+Quarterly Performance,Avg Cycle Time,1338.1,hours
+Quarterly Performance,Cycle Time Std Dev,489.7,hours
+Performance by Service Type,serviceType / count / serviceRevenue / utilizationHours / cycleTime.avg,,
+, / 10 /  /  / ,,
+Client Satisfaction Analysis,clientSatisfaction / serviceType / count / serviceRevenue,,
+, /  / 10 / ,,

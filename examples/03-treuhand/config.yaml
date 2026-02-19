@@ -1,0 +1,354 @@
+# Treuhand Simulation Configuration
+# TreuhandPartner AG - 12-person consulting firm
+
+simulation:
+  id: "treuhand-sim"
+  name: "TreuhandPartner AG"
+  description: "Classical consulting firm with client advisors as mandate leaders and specialized back-office staff"
+  interval: "1h"
+  steps: "60d"
+  warmup: "5d"
+  start:
+    day: "Monday"
+    time: "08:00"
+  seed: 98765
+
+resources:
+  - id: "geschaeftsfuehrung"
+    name: "Geschäftsführung"
+    type: "human"
+    count: 1
+    availability:
+      - day: "Monday"
+        startTime: "08:00"
+        endTime: "18:00"
+      - day: "Tuesday"
+        startTime: "08:00"
+        endTime: "18:00"
+      - day: "Wednesday"
+        startTime: "08:00"
+        endTime: "18:00"
+      - day: "Thursday"
+        startTime: "08:00"
+        endTime: "18:00"
+      - day: "Friday"
+        startTime: "08:00"
+        endTime: "18:00"
+
+  - id: "kundenberater"
+    name: "Kundenberater / Mandatsleiter"
+    type: "human"
+    count: 3
+    # No availability = 24/7
+
+  - id: "buchhaltung"
+    name: "Buchhaltung Spezialisten"
+    type: "human"
+    count: 2
+    # No availability = 24/7
+
+  - id: "rechnungswesen"
+    name: "Rechnungswesen Spezialisten"
+    type: "human"
+    count: 2
+    # No availability = 24/7
+
+  - id: "steuern"
+    name: "Steuer Spezialisten"
+    type: "human"
+    count: 2
+    # No availability = 24/7
+
+  - id: "personal"
+    name: "Personal / HR Spezialisten"
+    type: "human"
+    count: 2
+    # No availability = 24/7
+
+nodes:
+  - id: "eingang"
+    name: "Kundenanfragen"
+    type: "entry"
+    inputQueue:
+      strategy: "HPF"
+      capacity: -1
+
+  # Triage by Kundenberater
+  - id: "triage"
+    name: "Triage"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "kundenberater"
+      wipLimit: 5
+    inputQueue:
+      strategy: "HPF"
+      capacity: 100
+
+  # Specialist Work - Buchhaltung
+  - id: "buchhaltung-work"
+    name: "Buchhaltung Bearbeitung"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "buchhaltung"
+      wipLimit: 4
+    inputQueue:
+      strategy: "HPF"
+      capacity: 50
+
+  # Specialist Work - Rechnungswesen
+  - id: "rechnungswesen-work"
+    name: "Rechnungswesen Bearbeitung"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "rechnungswesen"
+      wipLimit: 4
+    inputQueue:
+      strategy: "HPF"
+      capacity: 40
+
+  # Specialist Work - Steuern
+  - id: "steuern-work"
+    name: "Steuer Bearbeitung"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "steuern"
+      wipLimit: 4
+    inputQueue:
+      strategy: "HPF"
+      capacity: 40
+
+  # Specialist Work - Personal
+  - id: "personal-work"
+    name: "Personal Bearbeitung"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "personal"
+      wipLimit: 3
+    inputQueue:
+      strategy: "HPF"
+      capacity: 30
+
+  # Quality Assurance by Kundenberater
+  - id: "quality-check"
+    name: "Quality Assurance"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "kundenberater"
+      wipLimit: 6
+    inputQueue:
+      strategy: "HPF"
+      capacity: 50
+
+  # Rework (back to specialists)
+  - id: "rework-routing"
+    name: "Rework Routing"
+    type: "atomic"
+    processor:
+      resourceIds: []
+      wipLimit: -1
+    inputQueue:
+      strategy: "HPF"
+      capacity: 20
+
+  - id: "done"
+    name: "Abgeschlossen"
+    type: "exit"
+
+flows:
+  # Entry → Triage
+  - id: "eingang-to-triage"
+    from: "eingang"
+    to: "triage"
+
+  # Triage → Specialists (with email delay 2-8h)
+  # Buchhaltung (35%)
+  - id: "triage-to-buchhaltung"
+    from: "triage"
+    to: "buchhaltung-work"
+    transportTime: 18000  # 5h avg (2-8h range simulated as avg)
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Buchhaltung"
+
+  # Rechnungswesen (25%)
+  - id: "triage-to-rechnungswesen"
+    from: "triage"
+    to: "rechnungswesen-work"
+    transportTime: 18000  # 5h avg
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Rechnungswesen"
+
+  # Steuern (25%)
+  - id: "triage-to-steuern"
+    from: "triage"
+    to: "steuern-work"
+    transportTime: 18000  # 5h avg
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Steuern"
+
+  # Personal (15%)
+  - id: "triage-to-personal"
+    from: "triage"
+    to: "personal-work"
+    transportTime: 18000  # 5h avg
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Personal"
+
+  # Specialists → QA (with email delay 1-4h)
+  - id: "buchhaltung-to-qa"
+    from: "buchhaltung-work"
+    to: "quality-check"
+    transportTime: 9000  # 2.5h avg
+
+  - id: "rechnungswesen-to-qa"
+    from: "rechnungswesen-work"
+    to: "quality-check"
+    transportTime: 9000  # 2.5h avg
+
+  - id: "steuern-to-qa"
+    from: "steuern-work"
+    to: "quality-check"
+    transportTime: 9000  # 2.5h avg
+
+  - id: "personal-to-qa"
+    from: "personal-work"
+    to: "quality-check"
+    transportTime: 9000  # 2.5h avg
+
+  # QA → Done (passed, 90%)
+  - id: "qa-to-done"
+    from: "quality-check"
+    to: "done"
+    condition:
+      attribute: "qaResult"
+      operator: "="
+      value: "passed"
+
+  # QA → Rework Routing (failed, 10%)
+  - id: "qa-to-rework"
+    from: "quality-check"
+    to: "rework-routing"
+    condition:
+      attribute: "qaResult"
+      operator: "="
+      value: "failed"
+
+  # Rework Routing back to Specialists
+  - id: "rework-to-buchhaltung"
+    from: "rework-routing"
+    to: "buchhaltung-work"
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Buchhaltung"
+
+  - id: "rework-to-rechnungswesen"
+    from: "rework-routing"
+    to: "rechnungswesen-work"
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Rechnungswesen"
+
+  - id: "rework-to-steuern"
+    from: "rework-routing"
+    to: "steuern-work"
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Steuern"
+
+  - id: "rework-to-personal"
+    from: "rework-routing"
+    to: "personal-work"
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Personal"
+
+entities:
+  # Buchhaltung (35%, 10% rework)
+  - type: "Buchhaltung"
+    count: 70
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.14
+    priority: 50
+    complexity: 40
+    attributes:
+      type: "Buchhaltung"
+      qaResult: "passed"
+
+  # Rechnungswesen (25%, 15% rework)
+  - type: "Rechnungswesen"
+    count: 50
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.10
+    priority: 50
+    complexity: 80
+    attributes:
+      type: "Rechnungswesen"
+      qaResult: "passed"
+
+  # Steuern (25%, 20% rework) - mix of priorities
+  # Normal Steuern (60% of tax items)
+  - type: "Steuern"
+    count: 30
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.06
+    priority: 50
+    complexity: 100
+    attributes:
+      type: "Steuern"
+      qaResult: "passed"
+
+  # Dringende Steuern (30% of tax items)
+  - type: "Steuern-Dringend"
+    count: 15
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.03
+    priority: 90
+    complexity: 100
+    attributes:
+      type: "Steuern"
+      qaResult: "passed"
+
+  # Routine Steuern (10% of tax items)
+  - type: "Steuern-Routine"
+    count: 5
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.01
+    priority: 30
+    complexity: 100
+    attributes:
+      type: "Steuern"
+      qaResult: "passed"
+
+  # Personal (15%, 5% rework)
+  - type: "Personal"
+    count: 30
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.06
+    priority: 50
+    complexity: 30
+    attributes:
+      type: "Personal"
+      qaResult: "passed"

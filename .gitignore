@@ -1,0 +1,6 @@
+node_modules/
+webpack.config.js
+.env
+.packages-lock.json
+.eslintrc.js
+.npmignore

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Team - 2 Week Sprint Report</title>
+  <style>
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .report {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #555;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 8px;
+      margin-top: 30px;
+    }
+    h3 {
+      color: #666;
+      margin-top: 20px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 20px;
+      margin: 15px 0;
+    }
+    .metrics dt {
+      font-weight: bold;
+      color: #666;
+    }
+    .metrics dd {
+      margin: 0;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #333;
+    }
+    tr:hover {
+      background: #f8f9fa;
+    }
+    .percentiles {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 15px;
+      margin: 10px 0;
+    }
+    .percentiles dt {
+      font-weight: bold;
+      color: #666;
+    }
+    .percentiles dd {
+      margin: 0;
+      color: #333;
+    }
+    
+  </style>
+</head>
+<body>
+<div class="report">
+  <h1>Product Team - 2 Week Sprint Report</h1>
+  <section>
+    <h2>Sprint Overview</h2>
+    <dl class="metrics">
+      <dt>Duration</dt>
+      <dd>14.00 days</dd>
+      <dt>Team Size</dt>
+      <dd>8.00 people</dd>
+      <dt>Total Items Completed</dt>
+      <dd>4.00</dd>
+      <dt>Total Velocity</dt>
+      <dd>20.00 points</dd>
+      <dt>Throughput</dt>
+      <dd>0.3 items/day</dd>
+    </dl>
+  </section>
+  <section>
+    <h2>Cycle Time Metrics</h2>
+    <dl class="metrics">
+      <dt>Average Cycle Time</dt>
+      <dd>312.5 hours</dd>
+      <dt>Min Cycle Time</dt>
+      <dd>289.0 hours</dd>
+      <dt>Max Cycle Time</dt>
+      <dd>328.0 hours</dd>
+      <dt>Std Deviation</dt>
+      <dd>14.9 hours</dd>
+      <dt>Average Wait Time</dt>
+      <dd>3.0 hours</dd>
+    </dl>
+  </section>
+  <section>
+    <h2>By Item Type</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>type</th>
+          <th>count</th>
+          <th>complexity</th>
+          <th>cycleTime.avg</th>
+          <th>waitTime</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>task</td>
+          <td>4</td>
+          <td>20</td>
+          <td>undefined</td>
+          <td>3</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Cycle Time Distribution</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>type</th>
+          <th>count</th>
+          <th>complexity</th>
+          <th>cycleTime.min</th>
+          <th>cycleTime.avg</th>
+          <th>cycleTime.max</th>
+          <th>cycleTime.std</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>task</td>
+          <td>4</td>
+          <td>20</td>
+          <td>undefined</td>
+          <td>undefined</td>
+          <td>undefined</td>
+          <td>undefined</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Cycle Time Percentiles</h2>
+    <h3>Cycle Time Percentiles</h3>
+    <dl class="percentiles">
+    </dl>
+  </section>
+  <section>
+    <h2>Sprint Insights</h2>
+    <p>This 2-week sprint simulation modeled a product development team working on 4 items.
+
+Key Metrics:
+- Team delivered 20 complexity points
+- Average cycle time was 312.5 hours (13.0 days)
+- Average wait time was 3.0 hours
+- 95% of items completed within N/A hours
+
+Work Distribution:
+- task: 4 items (20 points)
+
+The team&#039;s throughput was 0.3 items per day.</p>
+  </section>
+</div>
+</body>
+</html>

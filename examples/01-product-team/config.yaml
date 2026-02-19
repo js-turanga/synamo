@@ -1,0 +1,257 @@
+# Product Team Simulation Configuration
+# SoftwareCo AG - 12-person product team
+
+simulation:
+  id: "product-team-sim"
+  name: "SoftwareCo Product Team"
+  description: "Software development team with 12 people across exploration, development, testing, and operations"
+  interval: "1h"
+  steps: "30d"
+  warmup: "3d"
+  start:
+    day: "Monday"
+    time: "09:00"
+  seed: 12345
+
+resources:
+  - id: "product-owner"
+    name: "Product Owner"
+    type: "human"
+    count: 1
+    availability:
+      - day: "Monday"
+        startTime: "09:00"
+        endTime: "17:00"
+      - day: "Tuesday"
+        startTime: "09:00"
+        endTime: "17:00"
+      - day: "Wednesday"
+        startTime: "09:00"
+        endTime: "17:00"
+      - day: "Thursday"
+        startTime: "09:00"
+        endTime: "17:00"
+      - day: "Friday"
+        startTime: "09:00"
+        endTime: "17:00"
+
+  - id: "solution-architect"
+    name: "Solution Architect"
+    type: "human"
+    count: 1
+    availability:
+      - day: "Monday"
+        startTime: "09:00"
+        endTime: "17:00"
+      - day: "Tuesday"
+        startTime: "09:00"
+        endTime: "17:00"
+      - day: "Wednesday"
+        startTime: "09:00"
+        endTime: "17:00"
+      - day: "Thursday"
+        startTime: "09:00"
+        endTime: "17:00"
+      - day: "Friday"
+        startTime: "09:00"
+        endTime: "17:00"
+
+  - id: "developers"
+    name: "Developers"
+    type: "human"
+    count: 6
+    # No availability = 24/7 (NEW in v2.1)
+
+  - id: "qa-engineers"
+    name: "QA Engineers"
+    type: "human"
+    count: 2
+    # No availability = 24/7
+
+  - id: "devops-engineers"
+    name: "DevOps Engineers"
+    type: "human"
+    count: 2
+    # No availability = 24/7
+
+nodes:
+  - id: "backlog"
+    name: "Product Backlog"
+    type: "entry"
+    inputQueue:
+      strategy: "HPF"
+      capacity: 200
+
+  - id: "exploration"
+    name: "Exploration"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "product-owner"
+        - "solution-architect"
+      wipLimit: 3
+    inputQueue:
+      strategy: "HPF"
+      capacity: 50
+
+  - id: "development"
+    name: "Development"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "developers"
+      wipLimit: 6
+    inputQueue:
+      strategy: "HPF"
+      capacity: 30
+
+  - id: "integration"
+    name: "Integration"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "developers"
+      wipLimit: 4
+    inputQueue:
+      strategy: "FIFO"
+      capacity: 20
+
+  - id: "testing"
+    name: "Testing"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "qa-engineers"
+      wipLimit: 4
+    inputQueue:
+      strategy: "HPF"
+      capacity: 15
+
+  - id: "deployment"
+    name: "Deployment"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "devops-engineers"
+      wipLimit: 3
+    inputQueue:
+      strategy: "HPF"
+      capacity: 10
+
+  - id: "operation"
+    name: "Operation"
+    type: "atomic"
+    processor:
+      resourceIds:
+        - "devops-engineers"
+      wipLimit: 5
+    inputQueue:
+      strategy: "HPF"
+      capacity: 20
+
+  - id: "done"
+    name: "Done"
+    type: "exit"
+
+flows:
+  # Exploration items go to exploration first
+  - id: "backlog-to-exploration"
+    from: "backlog"
+    to: "exploration"
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Exploration"
+
+  # All other items go directly to development
+  - id: "backlog-to-development"
+    from: "backlog"
+    to: "development"
+    isDefault: true
+
+  - id: "exploration-to-development"
+    from: "exploration"
+    to: "development"
+
+  - id: "development-to-integration"
+    from: "development"
+    to: "integration"
+
+  # Normal items go through testing
+  - id: "integration-to-testing"
+    from: "integration"
+    to: "testing"
+    condition:
+      attribute: "type"
+      operator: "!="
+      value: "Incident"
+
+  # Incidents skip testing (critical!)
+  - id: "integration-to-deployment-urgent"
+    from: "integration"
+    to: "deployment"
+    condition:
+      attribute: "type"
+      operator: "="
+      value: "Incident"
+
+  - id: "testing-to-deployment"
+    from: "testing"
+    to: "deployment"
+
+  - id: "deployment-to-operation"
+    from: "deployment"
+    to: "operation"
+
+  - id: "operation-to-done"
+    from: "operation"
+    to: "done"
+
+entities:
+  - type: "Exploration"
+    count: 10
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.05
+    priority: 60
+    complexity: 50
+
+  - type: "Feature"
+    count: 40
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.15
+    priority: 70
+    complexity: 100
+
+  - type: "Bugfix"
+    count: 25
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.10
+    priority: 80
+    complexity: 30
+
+  - type: "TechDebt"
+    count: 15
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.06
+    priority: 40
+    complexity: 80
+
+  - type: "Incident"
+    count: 5
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.02
+    priority: 95
+    complexity: 20
+
+  - type: "Support"
+    count: 5
+    arrivalDistribution:
+      type: "exponential"
+      lambda: 0.02
+    priority: 85
+    complexity: 15

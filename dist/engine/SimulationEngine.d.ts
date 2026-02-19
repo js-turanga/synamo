@@ -1,0 +1,42 @@
+import type { SimulationConfig, SimulationState } from '../types/simulation.ts';
+import type { Snapshot } from '../types/snapshot.ts';
+import { EntityManager } from '../core/EntityManager.ts';
+import { NodeManager } from '../core/NodeManager.ts';
+import { ResourceManager } from '../core/ResourceManager.ts';
+import { FlowRouter } from '../core/FlowRouter.ts';
+import { EventEmitter } from './EventEmitter.ts';
+import { TimelineManager } from './TimelineManager.ts';
+export declare class SimulationEngine {
+    private config;
+    private state;
+    private events;
+    private timeline;
+    private entityManager;
+    private nodeManager;
+    private resourceManager;
+    private flowRouter;
+    private currentInterval;
+    private paused;
+    private stopped;
+    private speed;
+    private intervalLength;
+    private wipHistory;
+    private wipIntervalCounter;
+    constructor(config: SimulationConfig, events: EventEmitter, timeline: TimelineManager, entityManager: EntityManager, nodeManager: NodeManager, resourceManager: ResourceManager, flowRouter: FlowRouter);
+    executeStepByStep(): AsyncGenerator<Snapshot, void, void>;
+    private processInterval;
+    private createSnapshot;
+    private waitIfPaused;
+    private waitForNextTick;
+    private delay;
+    pause(): void;
+    resume(): void;
+    stop(): void;
+    setSpeed(speed: number): void;
+    getState(): SimulationState;
+    getCurrentInterval(): number;
+    isRunning(): boolean;
+    isPaused(): boolean;
+    isCompleted(): boolean;
+}
+//# sourceMappingURL=SimulationEngine.d.ts.map

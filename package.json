@@ -1,0 +1,82 @@
+{
+  "name": "@synamo/core",
+  "version": "3.0.0",
+  "description": "Production-ready TypeScript library for Discrete Event Simulation with advanced analytics, runtime monitoring, and multi-format reporting",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --noEmitOnError false; node scripts/postbuild.mjs",
+    "build:watch": "tsc -p tsconfig.build.json --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "test:core": "vitest run tests/core",
+    "test:core:watch": "vitest tests/core",
+    "test:engine": "vitest run tests/engine",
+    "test:engine:watch": "vitest tests/engine",
+    "test:observers": "vitest run tests/observers",
+    "test:observers:watch": "vitest tests/observers",
+    "test:queries": "vitest run tests/queries",
+    "test:queries:watch": "vitest tests/queries",
+    "test:reporting": "vitest run tests/reporting",
+    "test:reporting:watch": "vitest tests/reporting",
+    "test:snapshots": "vitest run tests/snapshots",
+    "test:snapshots:watch": "vitest tests/snapshots",
+    "test:tracking": "vitest run tests/tracking",
+    "test:tracking:watch": "vitest tests/tracking",
+    "test:utils": "vitest run tests/utils",
+    "test:utils:watch": "vitest tests/utils",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "example:product-team": "ts-node examples/01-product-team/product-team.ts",
+    "example:kanban": "ts-node examples/02-kanban-board/kanban-board.ts",
+    "example:treuhand": "ts-node examples/03-treuhand/treuhand.ts",
+    "example:comprehensive": "ts-node examples/04-comprehensive/comprehensive.ts",
+    "examples": "npm run example:product-team && npm run example:kanban && npm run example:treuhand"
+  },
+  "keywords": [
+    "discrete-event-simulation",
+    "des",
+    "simulation",
+    "queueing-theory",
+    "process-modeling",
+    "reactive",
+    "typescript",
+    "observability"
+  ],
+  "author": "Mark",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "@vitest/ui": "^1.0.0",
+    "eslint": "^8.54.0",
+    "prettier": "^3.1.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "sections": [
+    {
+      "title": "Firm Overview",
+      "metrics": [
+        {
+          "name": "Duration",
+          "value": 90,
+          "unit": "days",
+          "decimals": 2,
+          "format": "number"
+        },
+        {
+          "name": "Team Size",
+          "value": 12,
+          "unit": "professionals",
+          "decimals": 2,
+          "format": "number"
+        },
+        {
+          "name": "Partners",
+          "value": 2,
+          "decimals": 2,
+          "format": "number"
+        },
+        {
+          "name": "Senior Accountants",
+          "value": 4,
+          "decimals": 2,
+          "format": "number"
+        },
+        {
+          "name": "Junior Accountants",
+          "value": 6,
+          "decimals": 2,
+          "format": "number"
+        }
+      ],
+      "tables": [],
+      "percentiles": [],
+      "distributions": []
+    },
+    {
+      "title": "Quarterly Performance",
+      "metrics": [
+        {
+          "name": "Services Completed",
+          "value": 10,
+          "decimals": 2,
+          "format": "number"
+        },
+        {
+          "name": "Total Revenue",
+          "unit": "CHF",
+          "decimals": 0,
+          "format": "number"
+        },
+        {
+          "name": "Revenue per Service",
+          "value": null,
+          "unit": "CHF",
+          "decimals": 0,
+          "format": "number"
+        },
+        {
+          "name": "Total Utilization",
+          "unit": "hours",
+          "decimals": 0,
+          "format": "number"
+        },
+        {
+          "name": "Avg Cycle Time",
+          "value": 1338.1,
+          "unit": "hours",
+          "decimals": 1,
+          "format": "number"
+        },
+        {
+          "name": "Cycle Time Std Dev",
+          "value": 489.6693680433768,
+          "unit": "hours",
+          "decimals": 1,
+          "format": "number"
+        }
+      ],
+      "tables": [],
+      "percentiles": [],
+      "distributions": []
+    },
+    {
+      "title": "Performance by Service Type",
+      "metrics": [],
+      "tables": [
+        {
+          "headers": [
+            "serviceType",
+            "count",
+            "serviceRevenue",
+            "utilizationHours",
+            "cycleTime.avg"
+          ],
+          "rows": [
+            [
+              "",
+              10,
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "percentiles": [],
+      "distributions": []
+    },
+    {
+      "title": "Service Level Agreement (SLA) Performance",
+      "metrics": [],
+      "tables": [],
+      "percentiles": [
+        {
+          "metric": "Cycle Time",
+          "values": {},
+          "unit": "hours"
+        }
+      ],
+      "distributions": []
+    },
+    {
+      "title": "Client Satisfaction Analysis",
+      "metrics": [],
+      "tables": [
+        {
+          "headers": [
+            "clientSatisfaction",
+            "serviceType",
+            "count",
+            "serviceRevenue"
+          ],
+          "rows": [
+            [
+              "",
+              "",
+              10,
+              null
+            ]
+          ]
+        }
+      ],
+      "percentiles": [],
+      "distributions": []
+    },
+    {
+      "title": "Executive Summary",
+      "metrics": [],
+      "tables": [],
+      "percentiles": [],
+      "distributions": [],
+      "text": "Quarterly Performance Summary (90 days)\n\nThe firm successfully completed 10 client service requests, generating total revenue of CHF 0.\n\nKey Metrics:\n- Average revenue per service: CHF NaN\n- Team utilization: 0 hours\n- Average cycle time: 1338.1 hours (55.8 days)\n- SLA compliance (P95): undefined hours\n\nService Mix:\n- : 10 services (CHF 0)\n\nClient Satisfaction:\n- : 100.0%\n\nThe firm maintained strong performance across all service types with consistent cycle times and high client satisfaction."
+    }
+  ],
+  "title": "Treuhand Services - Quarterly Report (Q1)"
+}
