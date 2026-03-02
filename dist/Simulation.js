@@ -133,7 +133,7 @@ export class Simulation {
     }
     async step() {
         if (!this.executionGenerator) {
-            throw new Error('Simulation not started');
+            await this.start();
         }
         const result = await this.executionGenerator.next();
         return result.done ? null : result.value;

@@ -1,5 +1,5 @@
 {
-  "name": "@synamo/core",
+  "name": "synamo",
   "version": "3.0.0",
   "description": "Production-ready TypeScript library for Discrete Event Simulation with advanced analytics, runtime monitoring, and multi-format reporting",
   "type": "module",

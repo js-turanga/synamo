@@ -278,13 +278,16 @@ export class Simulation {
 
   /**
    * Step forward one interval
-   * @returns Snapshot at new position
+   * Auto-initializes if not started
+   * @returns Snapshot at new position or null if simulation complete
    */
   async step(): Promise<Snapshot | null> {
+    // Auto-initialize if not started
     if (!this.executionGenerator) {
-      throw new Error('Simulation not started');
+      await this.start();
     }
 
+    // Execute one step
     const result = await this.executionGenerator.next();
     return result.done ? null : result.value;
   }
